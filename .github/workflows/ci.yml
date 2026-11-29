@@ -31,7 +31,8 @@ jobs:
       #   (GITHUB_WORKSPACE/R/ishan-parihar, cwd = the checkout):
       #     DEFAULT root, `--repo ishan-parihar --include-profile`  rc=0  `[S] 12.00  ishan-parihar  (399 lines)`  ALL CLEAN: every active repo README meets the S-Tier baseline (B+)
       #     `--root . --repo ishan-parihar --include-profile`        rc=1  `error: NO README.md (C1)`
-      #     `--root . ...` with cwd = the PARENT (a portfolio root)   rc=2
+      #     `--root . ...` with cwd = the PARENT, ABSOLUTE script path     rc=0  `[S] 12.00  ishan-parihar  (399 lines)`
+      #     `--root . ...` with cwd = the PARENT, RELATIVE script path   rc=2  python never started: `can't open file '.../scripts/lint_readmes.py'` — linter exit codes are only 0/1 (`main` returns 1 at :471 or 1/0 at :453; :477 is `sys.exit(main())`), so rc=2 there is python failing to open the file, not a lint outcome
       #   The default is green in the job because actions/checkout ADR 0153 names the
       #   checkout for the repo (GITHUB_WORKSPACE=/home/runner/work/ishan-parihar/
       #   ishan-parihar), which makes <ROOT>/ishan-parihar the repo itself. The SAME
@@ -42,6 +43,11 @@ jobs:
       #   literally named `ishan-parihar` holding these bytes (`--root <parent>` over a
       #   copy: rc=0, `[S] 12.00`, 399 lines). That is a limitation of where the step
       #   can run, not of this repo's gate, which genome.toml holds unchanged.
+      #   INFERENCE, stated as such: every green above was measured in a copy shaped
+      #   like a checkout — no run of this workflow has ever executed (workflow runs
+      #   total_count = 0, 2026-11-30), so "green in the job" follows from the path
+      #   layout and ADR 0153, not from an observed run. The runner's checkout is the
+      #   only shape measured green that this step cannot reach locally.
       # Excluded: check_readme_render.py — not wired for now, not red. It posts the
       #   document to GitHub's own renderer (`gh api ... markdown`,
       #   check_readme_render.py:58) and then queries `gh api repos/...` for
