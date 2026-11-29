@@ -30,13 +30,18 @@ jobs:
       #   ubuntu-latest checkout it is, and in a worktree named anything else it
       #   is not. The red is a layout assumption, not a defect in this README, so
       #   it is not this repo's own gate and not ci.yml's to encode.
-      # Excluded: check_readme_render.py. It posts the document to GitHub's own
-      #   renderer via `gh api` (check_readme_render.py:58) and then queries
-      #   `gh api repos/...` for visibility (:76), so the runner's token and
-      #   network are a hidden precondition, not a property of this README. It
-      #   fails closed with exit 2 when GitHub is unreachable (:63, :66), which
-      #   would red-dispatch on authentication rather than on the document.
-      #   Runs locally in full, where the token is present by choice.
+      # Excluded: check_readme_render.py — not wired for now, not red. It posts the
+      #   document to GitHub's own renderer (`gh api ... markdown`,
+      #   check_readme_render.py:58) and then queries `gh api repos/...` for
+      #   visibility (:76), so its outcome in CI depends on the runner reaching
+      #   github.com with a token, and it fails closed with exit 2 when it cannot
+      #   (:63, :66). No run of this workflow has ever executed — workflow runs
+      #   total_count = 0, measured 2026-11-30 — so the CI outcome is unverified in
+      #   either direction. Measured green locally at origin/main earlier the same
+      #   day (399/400 lines, 0 markup leaks, every locked catalog row locked). It
+      #   stays in genome.toml's gate and runs locally in full; wiring it here would
+      #   add a network- and token-dependent step to a job that has never run,
+      #   which is the owner's estate posture to decide, not ci.yml's to assume.
       # Excluded: check_repo_links.py (rc=1, `1 of 63 ... DEAD ishan-parihar/
       #   android-webcam gh repo view: repository not found`). Cause: README.md:254
       #   strikes that repository with no `retired-link:` marker on the line, while
