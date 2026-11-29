@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify every in-page anchor resolves
+        run: python3 scripts/check_anchors.py
+      - name: Assert catalog order and composite arithmetic against the engine
+        run: python3 scripts/check_order.py
