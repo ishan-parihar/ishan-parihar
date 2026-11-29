@@ -15,7 +15,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # This repo's own gate is the `[core] gate` chain in genome.toml; these five
+      # steps are that chain in order. Separate steps, one per check, so a single
+      # failing check is red on its own line instead of buried in a chain.
+      # Dispatch-only on purpose: the owner's estate-wide posture is no automatic
+      # spend, so there is no push/pull_request/schedule trigger here.
+      - name: Grade every README against the S-tier rubric
+        run: python3 scripts/lint_readmes.py --repo ishan-parihar --include-profile
+      - name: Assert every repo link still names a live repository
+        run: python3 scripts/check_repo_links.py
       - name: Verify every in-page anchor resolves
         run: python3 scripts/check_anchors.py
+      - name: Render the README through GitHub's own markdown renderer
+        run: python3 scripts/check_readme_render.py
       - name: Assert catalog order and composite arithmetic against the engine
         run: python3 scripts/check_order.py
