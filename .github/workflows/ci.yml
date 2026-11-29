@@ -16,35 +16,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # This repo's own gate is the `[core] gate` chain in genome.toml. Of its five
-      # checks, two run here and three are excluded — `check_anchors.py` and
-      # `check_order.py` wired, `lint_readmes.py`, `check_readme_render.py` and
+      # checks, three run here and two are excluded — `lint_readmes.py`,
+      # `check_anchors.py` and `check_order.py` wired, `check_readme_render.py` and
       # `check_repo_links.py` not — each exclusion for a MEASURED reason recorded
       # below. None is excluded on a guess, and each reason names what was run and
       # what it printed.
       #
-      # Excluded: lint_readmes.py (rc=1 C1 as invoked; green is not reachable by
-      #   adjusting the flags). Its README logic needs only this repo root's shape —
-      #   scripts/ + assets/ + README.md + .github/, nothing else; the S04 "missing
-      #   image" a probe reported was that probe's own omission of assets/, which this
-      #   repo holds — but the LOCATION logic cannot name this checkout. The linter
-      #   reads the profile as <root>/<repo-dir-name>/README.md
-      #   (lint_readmes.py:361-362; root fixed at :61; the profile name hard-coded at
-      #   :326 `PROFILE_REPO = "ishan-parihar"`), and `--root`/`--repo` override
-      #   discovery only, never that lookup. Measured in this worktree at 9235133f,
-      #   scripts/ byte-identical to that commit:
-      #     --root . --repo ishan-parihar --include-profile   rc=1  `[F] 0.00 ... error: NO README.md (C1)`
-      #     --root . --repo item86-ci-wiring --include-profile rc=1  (same C1)
-      #     --root <parent>, tree copied to <parent>/ishan-parihar   rc=0  `[S] 12.00  ishan-parihar  (399 lines)`
-      #     --root <parent>/ishan-parihar (root AT the repo)   rc=1  (same C1)
-      #   So green needs a SIBLING directory literally named `ishan-parihar` holding
-      #   these bytes — satisfied on a default ubuntu-latest checkout
-      #   (actions/checkout ADR 0153: GITHUB_WORKSPACE=/home/runner/work/foo/foo) and
-      #   only there; red in any worktree or custom `checkout path:`.
-      #   No flag fixes that. A wiring exception would be a symlink or copy step whose
-      #   only job is to satisfy the path assumption — a workaround for the tool
-      #   inside the job, not this repo's own gate. Measured green locally; the gate
-      #   in genome.toml is unchanged; wiring it here would encode the workaround.
-      #
+      # Wired with its DEFAULT invocation, no `--root`, and the omission is measured,
+      #   not accidental: the linter reads the profile as <root>/ishan-parihar/
+      #   README.md (lint_readmes.py:361-362, root at :61, profile name hard-coded at
+      #   :326 `PROFILE_REPO = "ishan-parihar"`), so `--root .` looks for
+      #   ./ishan-parihar/README.md inside the checkout and is red everywhere `run:`
+      #   executes. Measured 2026-11-30 in a copy shaped like a checkout
+      #   (GITHUB_WORKSPACE/R/ishan-parihar, cwd = the checkout):
+      #     DEFAULT root, `--repo ishan-parihar --include-profile`  rc=0  `[S] 12.00  ishan-parihar  (399 lines)`  ALL CLEAN: every active repo README meets the S-Tier baseline (B+)
+      #     `--root . --repo ishan-parihar --include-profile`        rc=1  `error: NO README.md (C1)`
+      #     `--root . ...` with cwd = the PARENT (a portfolio root)   rc=2
+      #   The default is green in the job because actions/checkout ADR 0153 names the
+      #   checkout for the repo (GITHUB_WORKSPACE=/home/runner/work/ishan-parihar/
+      #   ishan-parihar), which makes <ROOT>/ishan-parihar the repo itself. The SAME
+      #   invocation is RED in every local worktree measured — this repo's default ROOT
+      #   points at the MY-PROJECTS parent, not the checkout: in this worktree both
+      #   `--root .` and the default root print `NO README.md (C1)` rc=1, at 9235133f
+      #   as well as at this commit. Locally it is green only over a sibling directory
+      #   literally named `ishan-parihar` holding these bytes (`--root <parent>` over a
+      #   copy: rc=0, `[S] 12.00`, 399 lines). That is a limitation of where the step
+      #   can run, not of this repo's gate, which genome.toml holds unchanged.
       # Excluded: check_readme_render.py — not wired for now, not red. It posts the
       #   document to GitHub's own renderer (`gh api ... markdown`,
       #   check_readme_render.py:58) and then queries `gh api repos/...` for
@@ -68,6 +65,8 @@ jobs:
       #
       # Dispatch-only on purpose: the owner's estate-wide posture is no automatic
       # spend, so there is no push/pull_request/schedule trigger here.
+      - name: Grade every README against the S-tier rubric
+        run: python3 scripts/lint_readmes.py --repo ishan-parihar --include-profile
       - name: Verify every in-page anchor resolves
         run: python3 scripts/check_anchors.py
       - name: Assert catalog order and composite arithmetic against the engine

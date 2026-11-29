@@ -22,18 +22,17 @@ workflows = "docs/kb/workflows"
 
 [core]
 gate = "python3 scripts/lint_readmes.py --repo ishan-parihar --include-profile && python3 scripts/check_repo_links.py && python3 scripts/check_anchors.py && python3 scripts/check_readme_render.py && python3 scripts/check_order.py"
-# the portfolio's own README rubric. It runs locally, and since 2026-11-30 two of
-# its five checks also run in GitHub Actions: `.github/workflows/ci.yml` wires
-# `check_anchors.py` and `check_order.py` as two named steps, dispatch-only. The
-# other three — `lint_readmes.py`, `check_readme_render.py` and
-# `check_repo_links.py` — are deliberately not wired: `lint_readmes.py` and
-# `check_readme_render.py` for runner-shape reasons (measured; see the ci.yml
-# header), `check_repo_links.py` because of the filed README.md:254 finding, and
-# `check_readme_render.py` additionally because its CI outcome has never been
-# observed (no run of this workflow has executed). All reasons are named in the
-# ci.yml header. They remain the repo's gate and all five still run locally. In
-# short: the full five-check chain runs locally; in Actions, check_anchors.py and
-# check_order.py run, and the other three do not.
+# the portfolio's own README rubric. It runs locally, and since 2026-11-30 three
+# of its five checks also run in GitHub Actions: `.github/workflows/ci.yml` wires
+# `lint_readmes.py` (its default invocation, no `--root`), `check_anchors.py` and
+# `check_order.py` as three named steps, dispatch-only. The other two —
+# `check_readme_render.py` and `check_repo_links.py` — are deliberately not wired:
+# `check_repo_links.py` because of the filed README.md:254 finding, and
+# `check_readme_render.py` because its CI outcome has never been observed (no run
+# of this workflow has executed). Both reasons are named in the ci.yml header. They
+# remain the repo's gate and all five still run locally. In short: the full
+# five-check chain runs locally; in Actions, lint_readmes.py, check_anchors.py and
+# check_order.py run, and the other two do not.
 #
 # `check_anchors.py` and `check_readme_render.py` were added 2026-11-03, both from a
 # defect the operator reported on the rendered page. check_anchors asserts every
