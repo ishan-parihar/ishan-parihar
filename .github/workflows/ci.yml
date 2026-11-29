@@ -22,14 +22,29 @@ jobs:
       # below. None is excluded on a guess, and each reason names what was run and
       # what it printed.
       #
-      # Excluded: lint_readmes.py (rc=1, `[F] 0.00 ishan-parihar (0 lines) error:
-      #   NO README.md (C1)`). Cause, measured 2026-11-30 at 9235133f: the linter
-      #   locates the profile as <walk-root>/<repo-dir-name>/README.md
-      #   (lint_readmes.py:361-362, root fixed at :61), so it grades this README
-      #   only when the checkout directory is named `ishan-parihar`. On a default
-      #   ubuntu-latest checkout it is, and in a worktree named anything else it
-      #   is not. The red is a layout assumption, not a defect in this README, so
-      #   it is not this repo's own gate and not ci.yml's to encode.
+      # Excluded: lint_readmes.py (rc=1 C1 as invoked; green is not reachable by
+      #   adjusting the flags). Its README logic needs only this repo root's shape —
+      #   scripts/ + assets/ + README.md + .github/, nothing else; the S04 "missing
+      #   image" a probe reported was that probe's own omission of assets/, which this
+      #   repo holds — but the LOCATION logic cannot name this checkout. The linter
+      #   reads the profile as <root>/<repo-dir-name>/README.md
+      #   (lint_readmes.py:361-362; root fixed at :61; the profile name hard-coded at
+      #   :326 `PROFILE_REPO = "ishan-parihar"`), and `--root`/`--repo` override
+      #   discovery only, never that lookup. Measured in this worktree at 9235133f,
+      #   scripts/ byte-identical to that commit:
+      #     --root . --repo ishan-parihar --include-profile   rc=1  `[F] 0.00 ... error: NO README.md (C1)`
+      #     --root . --repo item86-ci-wiring --include-profile rc=1  (same C1)
+      #     --root <parent>, tree copied to <parent>/ishan-parihar   rc=0  `[S] 12.00  ishan-parihar  (399 lines)`
+      #     --root <parent>/ishan-parihar (root AT the repo)   rc=1  (same C1)
+      #   So green needs a SIBLING directory literally named `ishan-parihar` holding
+      #   these bytes — satisfied on a default ubuntu-latest checkout
+      #   (actions/checkout ADR 0153: GITHUB_WORKSPACE=/home/runner/work/foo/foo) and
+      #   only there; red in any worktree or custom `checkout path:`.
+      #   No flag fixes that. A wiring exception would be a symlink or copy step whose
+      #   only job is to satisfy the path assumption — a workaround for the tool
+      #   inside the job, not this repo's own gate. Measured green locally; the gate
+      #   in genome.toml is unchanged; wiring it here would encode the workaround.
+      #
       # Excluded: check_readme_render.py — not wired for now, not red. It posts the
       #   document to GitHub's own renderer (`gh api ... markdown`,
       #   check_readme_render.py:58) and then queries `gh api repos/...` for
