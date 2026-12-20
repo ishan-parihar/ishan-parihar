@@ -27,4 +27,4 @@ I design and operate the infrastructure autonomous agents run on: MCP servers, a
 
 Forward-deployed and fractional engagements: embed with the team, ship the agent infrastructure, leave the gates green. [Get in touch](mailto:contact@ishanparihar.com).
 
-`CI: [PENDING_AGENT_3_CI]`
+**Verified CI** (checked 2026-12-21): [artificial-route](https://github.com/ishan-parihar/artificial-route) 2,857/0 local, CI green 2026-12-07 · [scorestrata](https://github.com/ishan-parihar/scorestrata) 944/0 local, CI green 2026-12-05 · [tdg-rust](https://github.com/ishan-parihar/tdg-rust) 626/0 local, CI green 2026-12-05 · [memory-wire](https://github.com/ishan-parihar/memory-wire) 687/0 on `ci-green-2026-12`, merge pending. operant, holon and switchpost carry no CI badge until their suites run green.
