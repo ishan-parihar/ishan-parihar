@@ -10,11 +10,11 @@ I design and operate the infrastructure autonomous agents run on: MCP servers, a
 |---|---|---|
 | [artificial-route](https://github.com/ishan-parihar/artificial-route) | Minimal-RAM LLM gateway — one OpenAI-compatible endpoint over 276 providers, 19 routing strategies, static musl binary | OpenAI-compatible HTTP |
 | [memory-wire](https://github.com/ishan-parihar/memory-wire) | Agent memory in a single static binary — retain / recall / reflect | HTTP + MCP stdio |
-| [tdg-rust](https://github.com/ishan-parihar/tdg-rust) | Teleological memory graph — every memory a (content, embedding, telos) node | MCP, 50 tools |
+| [scorestrata](https://github.com/ishan-parihar/scorestrata) | Contract-first audio compiler — brief in, mastered WAV out, fully deterministic | CLI + MCP |
 | [operant](https://github.com/ishan-parihar/operant) | Terminal-native ReAct agent runtime — 60+ tools, hybrid memory, channels | CLI + channels |
 | [holon](https://github.com/ishan-parihar/holon) | Harness-agnostic agentic OS — a self-healing organization of persistent AI employees | 56 commands + MCP |
 | [switchpost](https://github.com/ishan-parihar/switchpost) | Multi-platform publishing engine — registry-verified platform tiers behind one surface | MCP + REST |
-| [scorestrata](https://github.com/ishan-parihar/scorestrata) | Contract-first audio compiler — brief in, mastered WAV out, fully deterministic | CLI + MCP |
+| [tdg-rust](https://github.com/ishan-parihar/tdg-rust) | Secondary R&D: teleological memory graph — every memory a (content, embedding, telos) node | MCP, 50 tools |
 
 ## Engineering Principles
 
@@ -27,4 +27,4 @@ I design and operate the infrastructure autonomous agents run on: MCP servers, a
 
 Forward-deployed and fractional engagements: embed with the team, ship the agent infrastructure, leave the gates green. [Get in touch](mailto:contact@ishanparihar.com).
 
-**Verified CI** (checked 2026-12-21): [artificial-route](https://github.com/ishan-parihar/artificial-route) 2,857/0 local, CI green 2026-12-07 · [scorestrata](https://github.com/ishan-parihar/scorestrata) 944/0 local, CI green 2026-12-05 · [tdg-rust](https://github.com/ishan-parihar/tdg-rust) 626/0 local, CI green 2026-12-05 · [memory-wire](https://github.com/ishan-parihar/memory-wire) 687/0 on `ci-green-2026-12`, merge pending. operant, holon and switchpost carry no CI badge until their suites run green.
+**Verified CI** (checked 2026-12-21): [artificial-route](https://github.com/ishan-parihar/artificial-route) 2,857/0 local, CI green 2026-12-07 · [scorestrata](https://github.com/ishan-parihar/scorestrata) 944/0 local, CI green 2026-12-05 · [tdg-rust](https://github.com/ishan-parihar/tdg-rust) 626/0 local, CI green 2026-12-05 · [memory-wire](https://github.com/ishan-parihar/memory-wire) 687/0, merged to `main` 2026-12-20. operant, holon and switchpost carry no CI badge until their suites run green.
