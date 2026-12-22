@@ -1,30 +1,35 @@
-# Ishan Parihar — Agentic Infrastructure & Forward-Deployed Engineering
+# Ishan Parihar — Governed Agency: Agentic OS & Forward-Deployed Engineering
 
-I design and operate the infrastructure autonomous agents run on: MCP servers, agent runtimes, memory systems, and protocol layers — in Rust, TypeScript, Python and Go.
+I turn ambiguous operations into governed, deployed agent systems: specs, verification gates, eval rubrics, and agent orchestration — with coding-agent fleets as the build substrate, never vibes and never unverified output. Seven years of stakeholder-facing practice operations plus AI-orchestrated systems building.
 
-**Global remote · IST overlap** · [ishanparihar.com](https://ishanparihar.com) · [LinkedIn](https://www.linkedin.com/in/ishan-parihar/) · [Email](mailto:contact@ishanparihar.com)
+**Global remote (B2B/EOR) · IST overlap · visa-sponsored relocation: US/UK/DE/CA/AU/SG/UAE** · [ishanparihar.com](https://ishanparihar.com) · [LinkedIn](https://www.linkedin.com/in/ishan-parihar/) · [Email](mailto:contact@ishanparihar.com)
 
-## Core Systems
+## Showcase Systems
 
 | System | What it is | Agent surface |
 |---|---|---|
-| [artificial-route](https://github.com/ishan-parihar/artificial-route) | Minimal-RAM LLM gateway — one OpenAI-compatible endpoint over 276 providers, 19 routing strategies, static musl binary | OpenAI-compatible HTTP |
-| [memory-wire](https://github.com/ishan-parihar/memory-wire) | Agent memory in a single static binary — retain / recall / reflect | HTTP + MCP stdio |
-| [scorestrata](https://github.com/ishan-parihar/scorestrata) | Contract-first audio compiler — brief in, mastered WAV out, fully deterministic | CLI + MCP |
-| [operant](https://github.com/ishan-parihar/operant) | Terminal-native ReAct agent runtime — 60+ tools, hybrid memory, channels | CLI + channels |
-| [holon](https://github.com/ishan-parihar/holon) | Harness-agnostic agentic OS — a self-healing organization of persistent AI employees | 56 commands + MCP |
-| [switchpost](https://github.com/ishan-parihar/switchpost) | Multi-platform publishing engine — registry-verified platform tiers behind one surface | MCP + REST |
-| [tdg-rust](https://github.com/ishan-parihar/tdg-rust) | Secondary R&D: teleological memory graph — every memory a (content, embedding, telos) node | MCP, 50 tools |
+| [holon](https://github.com/ishan-parihar/holon) | The agentic organization kernel — chartered AI departments, ventures, employees, and schedules under bylaws, earned authority, and fail-closed action contracts | CLI + MCP |
+| [project-genome](https://github.com/ishan-parihar/project-genome) | Document contracts for agent-run projects — every file gets a role, an owner, and a mutability class; one stdlib-only CLI is the coordination layer parallel agents obey | CLI |
+| [memory-wire](https://github.com/ishan-parihar/memory-wire) | Bank-isolated agent memory in a single static binary — retain / recall / reflect over FTS5, write-time PII redaction, published evals | HTTP + MCP |
+| [operant](https://github.com/ishan-parihar/operant) | Terminal-native ReAct agent runtime — persistent memory, categorized skills, MCP tools, channels; reasoning and activity are inspectable panels | CLI + channels |
+| [deckmill](https://github.com/ishan-parihar/deckmill) | Deterministic slide-to-PNG renderer — no browser, validators are the contract, typed slide families with design tokens | CLI + MCP |
 
-## Engineering Principles
+**[deckmill visual previews](https://github.com/ishan-parihar/deckmill/tree/master/docs/previews)** — deterministic renders you can inspect before any claim.
 
-- **Static binaries.** Zero-dependency musl builds; services run on constrained hosts with no runtime to install.
-- **PII redaction at the boundary.** Personal data is redacted before it enters any store or prompt path.
-- **Bank isolation.** Memory and data are partitioned per principal — no cross-bank reads.
-- **MCP/TOON surfaces.** Every system exposes an agent-facing interface: MCP tools or AXI-style CLIs with structured, token-efficient output.
+### Supporting infrastructure
+
+- [artificial-route](https://github.com/ishan-parihar/artificial-route) — the fleet's self-hosted LLM gateway: one OpenAI-compatible endpoint across hundreds of providers with routing strategies.
+- [switchpost](https://github.com/ishan-parihar/switchpost) — multi-platform publishing surface behind the venture's guard chain: CLI, REST, and MCP.
+
+## The Governed Agency Pattern
+
+Every system above pairs agent autonomy with a deterministic check — that is the coherent story:
+
+- **Agents propose, gates dispose, humans sign.** Outbound actions are contract clauses, zero-spend until explicitly signed.
+- **Honesty is infrastructure.** A person-gated funnel that reports "61 signals, 0 cleared gates" and itemizes every rejection is more credible than any vanity metric.
+- **Memory and data are isolated.** Bank isolation is the tenant boundary; PII is redacted at write time.
+- **Validators are the product contract.** Renderers and pipelines return structured errors and auto-fixed params, not vibes.
 
 ## Working with me
 
-Forward-deployed and fractional engagements: embed with the team, ship the agent infrastructure, leave the gates green. [Get in touch](mailto:contact@ishanparihar.com).
-
-**Verified CI** (checked 2026-12-21): [artificial-route](https://github.com/ishan-parihar/artificial-route) 2,857/0 local, CI green 2026-12-07 · [scorestrata](https://github.com/ishan-parihar/scorestrata) 944/0 local, CI green 2026-12-05 · [tdg-rust](https://github.com/ishan-parihar/tdg-rust) 626/0 local, CI green 2026-12-05 · [memory-wire](https://github.com/ishan-parihar/memory-wire) 687/0, merged to `main` 2026-12-20. operant, holon and switchpost carry no CI badge until their suites run green.
+Forward-deployed and fractional engagements: embed with the team, map the workflows, ship the agent infrastructure, and leave the honesty gates green. [Get in touch](mailto:contact@ishanparihar.com).
